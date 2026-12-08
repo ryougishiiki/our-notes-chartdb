@@ -22,3 +22,21 @@ project-wide license claim for files that are not Haneoka-derived.
 Haneoka is used only for comparison and an explicitly selected derived mirror
 build. Official Master and catalog data remain the production authority; neither
 repository is a runtime dependency.
+
+## Cassiopeia Oracle source
+
+The Oracle bundles unmodified TypeScript source from these Haneoka projects:
+
+- [Cassiopeia](https://github.com/haneoka-gakuen/cassiopeia) at
+  `204d8d53475442905c7998a704bc2380ecb05972`.
+  [Source and upstream notices](tools/oracle/vendor/cassiopeia/) ·
+  [MPL-2.0](tools/oracle/vendor/cassiopeia/LICENSE)
+- [Cassiopeia Plugin for Our Notes](https://github.com/haneoka-gakuen/cassiopeia-plugin-our-notes) at
+  `46ac13fd263ead3e2dbc16825a1ab253d6690ea4`.
+  [Source](tools/oracle/vendor/cassiopeia-plugin-our-notes/) ·
+  [MPL-2.0](tools/oracle/vendor/cassiopeia-plugin-our-notes/LICENSE)
+
+The files were recovered from the pinned Git checkouts and verified against
+their Git objects. [The source manifest](tools/oracle/vendor.json) records the
+upstream commits, tree IDs and per-file SHA-256 checksums. The build verifies
+those checksums before bundling the checked-in source.

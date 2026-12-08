@@ -35,7 +35,7 @@ Direct alternative (path pre-filled, then paste + commit):
 pip install -r requirements-ci.txt   # build + pinned test dependencies; retried up to 3 times
 python -m pytest tests -q
 npm ci
-node tools/oracle/build.mjs          # pinned external parser
+node tools/oracle/build.mjs          # pinned vendored parser
 python -m chartdb build --all        # -> dist/
 python tools/ci_gate.py dist         # hard gates; writes dist/gate.json
 gh release create chartdb-v<N>       # only inside Actions, only if changed

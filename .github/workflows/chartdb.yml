@@ -19,6 +19,11 @@ on:
         type: boolean
         required: false
         default: false
+      clean_build:
+        description: Build without restoring or saving the ChartDB cache
+        type: boolean
+        required: false
+        default: false
   repository_dispatch:
     types:
       - our-notes-chart-update
@@ -45,6 +50,7 @@ jobs:
           node-version: "20"
 
       - uses: actions/cache@v4
+        if: inputs.clean_build != true
         with:
           path: .chartdb-cache
           key: chartdb-${{ github.run_id }}

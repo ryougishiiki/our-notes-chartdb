@@ -34,7 +34,7 @@ python -m pytest tests -q
 echo "== install Node dependencies =="
 npm ci --no-audit --no-fund
 
-echo "== build correctness oracle (pinned external parser) =="
+echo "== build correctness oracle (pinned vendored parser) =="
 node tools/oracle/build.mjs
 python -m pytest tests/test_event_oracle.py -q
 

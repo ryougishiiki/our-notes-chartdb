@@ -2,8 +2,8 @@
 // Emits JSON on stdout: { ssVersion, rawNoteCount, judgedCount, ... }
 import fs from "node:fs";
 import zlib from "node:zlib";
-import { parseScore } from "../../.vendor/cassiopeia-plugin-our-notes/src/core/parser.ts";
-import { buildChart } from "../../.vendor/cassiopeia-plugin-our-notes/src/core/chart.ts";
+import { parseScore } from "./vendor/cassiopeia-plugin-our-notes/src/core/parser.ts";
+import { buildChart } from "./vendor/cassiopeia-plugin-our-notes/src/core/chart.ts";
 
 function main(): void {
   const file = process.argv[2];

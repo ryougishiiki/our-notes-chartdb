@@ -176,7 +176,9 @@ snapshot catches up.
 03:17 UTC. A dispatch logs `sourceEventId` and runs the existing full upstream
 build, freshness checks, validation, and release gate. Chart data in the
 payload is ignored. Test dispatches may set `dryRun: true` to run the build
-without uploading release files, creating a Release, or deploying Pages. All
+without uploading release files, creating a Release, or deploying Pages.
+For a manual run, set `dry_run` to skip publishing and `clean_build` to skip
+both restoring and saving the ChartDB cache. All
 build and site generation live in [`ci/run.sh`](ci/run.sh), so validated data
 and reports can also be reproduced locally with `bash ci/run.sh`.
 

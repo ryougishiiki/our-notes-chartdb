@@ -1,31 +1,20 @@
-import { execFileSync } from "node:child_process";
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join, resolve } from "node:path";
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const repoRoot = resolve(here, "..", "..");
-const vendorRoot = join(repoRoot, ".vendor");
+const vendorRoot = join(here, "vendor");
 const lock = JSON.parse(readFileSync(join(here, "vendor.json"), "utf8"));
 
-function git(cwd, args) {
-  return execFileSync("git", ["-c", `safe.directory=${cwd.replaceAll('\\', '/')}`, "-C", cwd, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] }).trim();
-}
-
-for (const repo of lock.repositories) {
-  const destination = join(vendorRoot, repo.name);
-  const fresh = !existsSync(join(destination, ".git"));
-  if (fresh) {
-    console.log(`vendoring ${repo.name} @ ${repo.commit.slice(0, 12)}`);
-    execFileSync("git", ["clone", "--filter=blob:none", "--no-checkout", repo.url, destination], { stdio: "inherit" });
-  }
-  if (fresh || git(destination, ["rev-parse", "HEAD"]) !== repo.commit) {
-    git(destination, ["fetch", "--depth=1", "origin", repo.commit]);
-    git(destination, ["checkout", "--detach", repo.commit]);
-  }
-  if (git(destination, ["status", "--porcelain", "--untracked-files=no"])) {
-    throw new Error(`Pinned parser has local changes: ${destination}`);
+for (const { name, commit, sha256 } of lock.repositories) {
+  for (const [path, expected] of Object.entries(sha256)) {
+    const source = readFileSync(join(vendorRoot, name, path));
+    const actual = createHash("sha256").update(source).digest("hex");
+    if (actual !== expected) {
+      throw new Error(`Vendored parser checksum mismatch: ${name}/${path} (pinned at ${commit})`);
+    }
   }
 }
 
@@ -39,7 +28,6 @@ await build({
   logLevel: "warning",
   alias: {
     "@haneoka/cassiopeia": join(here, "cassiopeia-shim.ts"),
-    "@haneoka/cassiopeia-plugin-our-notes": join(vendorRoot, "cassiopeia-plugin-our-notes", "src", "index.ts"),
   },
 });
 console.log("built", join(here, "oracle.cjs"));

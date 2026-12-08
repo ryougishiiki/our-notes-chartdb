@@ -3,12 +3,28 @@
     {
       "name": "cassiopeia",
       "url": "https://github.com/haneoka-gakuen/cassiopeia.git",
-      "commit": "204d8d53475442905c7998a704bc2380ecb05972"
+      "commit": "204d8d53475442905c7998a704bc2380ecb05972",
+      "tree": "5dee4cf911110d766722e37764516d978e40a30d",
+      "sha256": {
+        "LICENSE": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+        "THIRD_PARTY_NOTICES.md": "7bc38da62efad6b63fc236bf85f182a0ed0288646a4518b8ed607e90b248b777",
+        "src/core/enums.ts": "fe3d64afc768c0e47a30a248e695a9cf1fa194b5314e3d59f6c1c25f1d0c74ca",
+        "src/core/geometry.ts": "bd223b8f5224d471379a5695b9c3368d4d00a3d1f05d75f4d7599c76ab334797",
+        "src/core/timing.ts": "003e489385a1fa34741bf0fed2825d71269997a23ed68e203c856646a5fd3435",
+        "src/core/types.ts": "33caecf8417790cff4859497c210c326b9cef662fe7eb30b9006ad253f6aee20"
+      }
     },
     {
       "name": "cassiopeia-plugin-our-notes",
       "url": "https://github.com/haneoka-gakuen/cassiopeia-plugin-our-notes.git",
-      "commit": "46ac13fd263ead3e2dbc16825a1ab253d6690ea4"
+      "commit": "46ac13fd263ead3e2dbc16825a1ab253d6690ea4",
+      "tree": "0cdba859dd2e642859d6dd070d7d0cd186f5c43a",
+      "sha256": {
+        "LICENSE": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+        "src/core/chart.ts": "1ad5a853a674833460da9c64e9c29e0d5903310a1cced00adfd6c15825ff3d77",
+        "src/core/parser.ts": "265348ec209caea8848539a2ae3136253e228a5c16cdc9b0fe1387c58cb9db7f",
+        "src/core/timeline.ts": "64d93aba8ed977b75e8920790bbdc4512f36001e2754a6cb0b3b7d64f657317e"
+      }
     }
   ]
 }
